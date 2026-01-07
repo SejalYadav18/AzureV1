@@ -273,7 +273,7 @@ function AboutDeveloper() {
 }
 
 function Highlights() {
-  const [activeIndex, setActiveIndex] = React.useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const highlights = [
     { 
       title: "PRIME VERSOVA LOCATION:", 
@@ -297,7 +297,7 @@ function Highlights() {
     },
   ];
 
-  React.useEffect(() => {
+  useEffect(() => {
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % Math.ceil(highlights.length / 2));
     }, 5000);
@@ -330,7 +330,7 @@ function Highlights() {
             >
               {visibleItems.map((item, idx) => (
                 <div key={idx} className="group">
-                  <div className={`relative h-[500px] overflow-hidden ${activeIndex === 0 && idx === 0 ? 'rounded-tr-[100px]' : ''}`}>
+                  <div className={`relative h-[500px] overflow-hidden ${idx === 0 ? 'rounded-tl-[100px]' : 'rounded-tr-[100px]'}`}>
                     <img 
                       src={item.img} 
                       alt={item.title}
