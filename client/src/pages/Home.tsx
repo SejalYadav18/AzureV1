@@ -255,6 +255,7 @@ function AboutDeveloper() {
 }
 
 function Highlights() {
+  const [activeIndex, setActiveIndex] = React.useState(0);
   const highlights = [
     { 
       title: "PRIME VERSOVA LOCATION:", 
@@ -266,7 +267,26 @@ function Highlights() {
       desc: "Inspired by nature, designed for timeless grandeur", 
       img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000&auto=format&fit=crop" 
     },
+    { 
+      title: "LUXURY INTERIORS", 
+      desc: "Exquisite details crafted for the modern elite", 
+      img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1000&auto=format&fit=crop" 
+    },
+    { 
+      title: "PANORAMIC VIEWS", 
+      desc: "Stunning vistas of the Arabian Sea and city skyline", 
+      img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000&auto=format&fit=crop" 
+    },
   ];
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % Math.ceil(highlights.length / 2));
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [highlights.length]);
+
+  const visibleItems = highlights.slice(activeIndex * 2, activeIndex * 2 + 2);
 
   return (
     <section id="highlights" className="py-32 bg-white relative">
@@ -280,35 +300,45 @@ function Highlights() {
           <h3 className="text-4xl md:text-5xl font-serif text-[#2a2a2a] tracking-[0.2em] uppercase">EPICURE OF EXPERIENCE</h3>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {highlights.map((item, idx) => (
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto overflow-hidden">
+          <AnimatePresence mode="wait">
             <motion.div 
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: idx * 0.2 }}
-              className="group"
+              key={activeIndex}
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -50 }}
+              transition={{ duration: 0.8 }}
+              className="grid md:grid-cols-2 gap-8 w-full col-span-2"
             >
-              <div className={`relative h-[500px] overflow-hidden ${idx === 0 ? 'rounded-tr-[100px]' : ''}`}>
-                <img 
-                  src={item.img} 
-                  alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                />
-              </div>
-              <div className="bg-[#1a1a1a] p-8 text-white">
-                <h4 className="text-sm font-medium tracking-[0.2em] uppercase mb-2 text-[#b3906e]">{item.title}</h4>
-                <p className="text-sm font-light tracking-wide text-gray-400">{item.desc}</p>
-              </div>
+              {visibleItems.map((item, idx) => (
+                <div key={idx} className="group">
+                  <div className={`relative h-[500px] overflow-hidden ${activeIndex === 0 && idx === 0 ? 'rounded-tr-[100px]' : ''}`}>
+                    <img 
+                      src={item.img} 
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                    />
+                  </div>
+                  <div className="bg-[#1a1a1a] p-8 text-white">
+                    <h4 className="text-sm font-medium tracking-[0.2em] uppercase mb-2 text-[#b3906e]">{item.title}</h4>
+                    <p className="text-sm font-light tracking-wide text-gray-400">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
             </motion.div>
-          ))}
+          </AnimatePresence>
         </div>
 
         <div className="flex justify-center gap-3 mt-12">
-          <div className="w-3 h-3 rounded-full bg-[#b3906e]" />
-          <div className="w-3 h-3 rounded-full bg-[#2a2a2a]" />
-          <div className="w-3 h-3 rounded-full bg-[#2a2a2a]" />
-          <div className="w-3 h-3 rounded-full bg-[#2a2a2a]" />
+          {Array.from({ length: Math.ceil(highlights.length / 2) }).map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setActiveIndex(idx)}
+              className={`w-3 h-3 rounded-full transition-colors ${
+                activeIndex === idx ? 'bg-[#b3906e]' : 'bg-[#2a2a2a]'
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>
