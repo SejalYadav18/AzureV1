@@ -15,29 +15,26 @@
   --gold-light: 38 50% 60%;
   --gold-dark: 38 50% 35%;
 
-  /* Base Colors */
-  --background: 0 0% 100%;
-  --foreground: 222 47% 15%; /* Azure text by default */
+  /* Base Colors - DARK BLUE THEME */
+  --background: 222 47% 10%;
+  --foreground: 0 0% 100%;
   
-  --primary: 222 47% 15%;
-  --primary-foreground: 38 45% 95%; /* Light gold tint text */
+  --primary: 38 45% 45%;
+  --primary-foreground: 0 0% 100%;
   
-  --secondary: 38 45% 55%;
+  --secondary: 222 40% 15%;
   --secondary-foreground: 0 0% 100%;
   
-  --muted: 210 20% 96%;
-  --muted-foreground: 220 10% 40%;
+  --muted: 222 40% 15%;
+  --muted-foreground: 0 0% 60%;
   
-  --accent: 38 45% 95%; /* Very light gold for backgrounds */
-  --accent-foreground: 222 47% 15%;
+  --accent: 222 40% 20%;
+  --accent-foreground: 0 0% 100%;
   
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
-  
-  --border: 38 30% 90%;
-  --input: 214 32% 91%;
-  --ring: 38 45% 55%; /* Gold focus ring */
-  
+  --border: 222 40% 20%;
+  --input: 222 40% 20%;
+  --ring: 38 45% 45%;
+
   --radius: 0.25rem;
 }
 

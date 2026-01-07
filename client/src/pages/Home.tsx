@@ -121,7 +121,7 @@ function Navbar({ onOpenModal }: { onOpenModal: (type: "callback") => void }) {
 
 function Overview() {
   return (
-    <section id="overview" className="py-32 bg-white">
+    <section id="overview" className="py-32 bg-background">
       <div className="container px-4 max-w-5xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -206,7 +206,7 @@ function Highlights() {
   ];
 
   return (
-    <section id="highlights" className="py-32 bg-white">
+    <section id="highlights" className="py-32 bg-background">
       <div className="container px-4">
         <div className="grid md:grid-cols-2 gap-12">
           {highlights.map((item, idx) => (
@@ -272,7 +272,7 @@ function Amenities() {
 
 function Location() {
   return (
-    <section id="location" className="py-32 bg-white">
+    <section id="location" className="py-32 bg-background">
       <div className="container px-4">
         <SectionHeading title="Location & Connectivity" subtitle="Prime Versova" />
         
@@ -319,7 +319,7 @@ function Residences() {
 
 function Investment() {
   return (
-    <section className="py-32 bg-white">
+    <section className="py-32 bg-background">
       <div className="container px-4 text-center">
         <SectionHeading title="INVEST IN VERSOVA’S FUTURE" subtitle="Exclusive Opportunity" />
         <div className="max-w-3xl mx-auto">
@@ -362,7 +362,7 @@ export default function Home() {
   const [modalType, setModalType] = useState<"brochure" | "register" | "callback" | null>(null);
 
   return (
-    <div className="min-h-screen bg-white selection:bg-gold/30 selection:text-azure">
+    <div className="min-h-screen bg-background selection:bg-gold/30 selection:text-white">
       <Navbar onOpenModal={(type) => setModalType(type)} />
       
       <main>
