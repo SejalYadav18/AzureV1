@@ -557,19 +557,6 @@ function Investment() {
 function Footer() {
   return null;
 }
-        <p className="text-[10px] text-white/40 max-w-4xl mx-auto leading-relaxed uppercase tracking-widest mb-12">
-          Disclaimer: The images shown are artist's impressions and for representation purposes only. The actual project details, specifications and amenities shall be as per the agreement for sale. RERA registration details available on the official website.
-        </p>
-
-        <div className="flex justify-center gap-8 text-[10px] uppercase tracking-[0.2em] text-white/60">
-          <a href="#" className="hover:text-gold transition-colors">Privacy Policy</a>
-          <a href="#" className="hover:text-gold transition-colors">Terms & Conditions</a>
-          <a href="#" className="hover:text-gold transition-colors">Cookie Policy</a>
-        </div>
-      </div>
-    </footer>
-  );
-}
 
 export default function Home() {
   const [modalType, setModalType] = useState<"brochure" | "register" | "callback" | null>(null);
