@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link as ScrollLink } from "react-scroll";
 import { motion } from "framer-motion";
-import { Phone, Building, Waves, Dumbbell, Flower2, GraduationCap, Popcorn, Stethoscope } from "lucide-react";
+import { Phone, Building, Waves, Dumbbell, Flower2, GraduationCap, Popcorn, Stethoscope, Search } from "lucide-react";
 import logoImg from "@assets/image_1767770777825.png";
 import { InquiryModal } from "@/components/InquiryModal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -12,11 +12,11 @@ function Hero({ onOpenModal }: { onOpenModal: (type: "brochure" | "register" | "
     <section id="home" className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img 
-          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2000&auto=format&fit=crop" 
+          src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2000&auto=format&fit=crop" 
           alt="Azure Residences Hero" 
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/60" />
       </div>
 
       <div className="container relative z-10 px-4 text-center text-white">
@@ -24,52 +24,62 @@ function Hero({ onOpenModal }: { onOpenModal: (type: "brochure" | "register" | "
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="space-y-6"
+          className="flex flex-col items-center"
         >
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium leading-tight tracking-wider uppercase">
-            WHERE VISION <br />
-            MEETS REALITY
-          </h1>
-          <p className="max-w-2xl mx-auto text-xl md:text-2xl font-light text-white tracking-[0.2em] uppercase">
-            2 & 3 BHK DUPLEX & PENTHOUSE RESIDENCES
-          </p>
-          
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 pt-12">
+          {/* Azure Logo Placeholder in Hero */}
+          <div className="mb-8">
+             <div className="flex flex-col items-center">
+                <svg className="w-24 h-24 text-gold mb-2" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M50 10L90 80H10L50 10Z" stroke="currentColor" strokeWidth="2" />
+                  <path d="M50 30L75 70H25L50 30Z" stroke="currentColor" strokeWidth="2" />
+                </svg>
+                <h2 className="text-4xl md:text-6xl font-serif tracking-[0.3em] uppercase">AZURE</h2>
+                <div className="w-full h-[1px] bg-gold my-2" />
+                <p className="text-lg tracking-[0.4em] uppercase">RESIDENCES</p>
+                <p className="text-sm tracking-[0.2em] mt-1">—VERSOVA—</p>
+             </div>
+          </div>
+
+          <div className="mt-12 space-y-4">
+            <h3 className="text-5xl md:text-7xl font-serif tracking-widest">2 & 3 BHK</h3>
+            <p className="text-lg md:text-xl tracking-[0.2em] uppercase font-light">DUPLEX & PENTHOUSE RESIDENCES</p>
+          </div>
+
+          <div className="mt-16">
+            <h4 className="text-xl md:text-2xl tracking-[0.3em] uppercase font-medium">WHERE VISION MEETS REALITY</h4>
+          </div>
+
+          <div className="mt-12">
             <Button 
               onClick={() => onOpenModal("brochure")}
-              className="min-w-[240px] h-14 bg-gold hover:bg-gold-dark text-white text-sm tracking-[0.2em] uppercase rounded-none transition-all"
+              className="min-w-[280px] h-12 bg-[#b3906e] hover:bg-[#a08060] text-white text-xs tracking-[0.2em] uppercase rounded-none transition-all"
             >
               DOWNLOAD BROCHURE
             </Button>
-            <Button 
-              onClick={() => onOpenModal("register")}
-              className="min-w-[240px] h-14 bg-gold hover:bg-gold-dark text-white text-sm tracking-[0.2em] uppercase rounded-none transition-all"
-            >
-              PRE REGISTER
-            </Button>
-            <Button 
-              onClick={() => onOpenModal("callback")}
-              className="min-w-[240px] h-14 bg-gold hover:bg-gold-dark text-white text-sm tracking-[0.2em] uppercase rounded-none transition-all"
-            >
-              INSTANT CALL BACK
-            </Button>
           </div>
-          
-          <div className="pt-16 text-white text-xl tracking-[0.1em] font-medium flex items-center justify-center gap-3">
-            <Phone className="w-5 h-5 text-gold" />
-            <span>+91 98765 43210</span>
-          </div>
-
-          <p className="text-gold tracking-[0.3em] font-medium text-lg md:text-xl uppercase pt-8">
-            A Masterpiece of Luxury in Versova
-          </p>
         </motion.div>
+      </div>
+
+      {/* Floating Vertical Buttons */}
+      <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-1">
+        <button 
+          onClick={() => onOpenModal("register")}
+          className="bg-white text-black py-6 px-3 [writing-mode:vertical-lr] rotate-180 text-xs font-bold tracking-widest uppercase border border-gray-200 hover:bg-gray-50 transition-colors"
+        >
+          GET QUOTE
+        </button>
+        <button 
+          onClick={() => onOpenModal("register")}
+          className="bg-white text-black py-8 px-3 [writing-mode:vertical-lr] rotate-180 text-xs font-bold tracking-widest uppercase border border-gray-200 hover:bg-gray-50 transition-colors"
+        >
+          QUICK ENQUIRY
+        </button>
       </div>
     </section>
   );
 }
 
-function Navbar({ onOpenModal }: { onOpenModal: (type: "callback") => void }) {
+function Navbar({ onOpenModal }: { onOpenModal: (type: "register" | "callback") => void }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -89,14 +99,14 @@ function Navbar({ onOpenModal }: { onOpenModal: (type: "callback") => void }) {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white shadow-md py-4" : "bg-transparent py-8"}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-[#111111]/95 py-3" : "bg-black/20 py-6"}`}>
       <div className="container mx-auto px-4 flex justify-between items-center">
-        <div className="flex items-center gap-12">
+        <div className="flex items-center gap-16">
           <ScrollLink to="home" smooth={true} duration={800} className="cursor-pointer">
-            <img src={logoImg} alt="ALPHITE" className="h-12 w-auto" />
+            <img src={logoImg} alt="ALPHITE" className="h-14 w-auto" />
           </ScrollLink>
           
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-10">
             {navLinks.map((link) => (
               <ScrollLink
                 key={link.name}
@@ -106,12 +116,36 @@ function Navbar({ onOpenModal }: { onOpenModal: (type: "callback") => void }) {
                 spy={true}
                 offset={-100}
                 activeClass="text-gold"
-                className={`text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer hover:text-gold transition-colors ${isScrolled ? "text-azure" : "text-white"}`}
+                className="text-[11px] font-medium uppercase tracking-[0.2em] cursor-pointer text-white hover:text-gold transition-colors"
               >
                 {link.name}
               </ScrollLink>
             ))}
           </div>
+        </div>
+
+        <div className="flex flex-col items-end gap-2">
+          <Button 
+            onClick={() => onOpenModal("register")}
+            className="bg-[#b3906e] hover:bg-[#a08060] text-white text-[10px] h-8 px-6 tracking-[0.2em] uppercase rounded-none rounded-b-lg"
+          >
+            PRE REGISTER
+          </Button>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 text-white">
+              <Phone className="w-4 h-4 text-white" />
+              <span className="text-lg font-bold tracking-wider">+91 000 0000000</span>
+            </div>
+            <div className="w-8 h-8 bg-black/40 flex items-center justify-center cursor-pointer hover:bg-black/60 transition-colors">
+              <Search className="w-4 h-4 text-white" />
+            </div>
+          </div>
+          <button 
+            onClick={() => onOpenModal("callback")}
+            className="bg-[#b3906e]/80 hover:bg-[#b3906e] text-white text-[9px] px-4 py-1 tracking-[0.15em] uppercase transition-colors"
+          >
+            A INSTANT CALL BACK
+          </button>
         </div>
       </div>
     </nav>
