@@ -374,35 +374,58 @@ function Amenities() {
   ];
 
   return (
-    <section id="amenities" className="py-32 bg-white">
+    <section id="amenities" className="py-32 bg-[#1a1a1a] text-white overflow-hidden">
       <div className="container px-4">
-        <div className="grid md:grid-cols-3 gap-8 mb-32">
-          {amenities.slice(0, 3).map((item, idx) => (
-            <div key={idx} className="group">
-              <div className={`relative h-[400px] overflow-hidden mb-6 ${idx === 0 ? 'rounded-tl-[100px]' : idx === 1 ? 'rounded-b-[100px]' : 'rounded-tr-[100px]'}`}>
-                <img src={item.img} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+        <div className="grid lg:grid-cols-2 gap-24 items-center">
+          <div className="order-2 lg:order-1 grid grid-cols-2 gap-6 relative">
+            <div className="space-y-6">
+              <div className="h-[300px] overflow-hidden rounded-tl-[100px]">
+                <img 
+                  src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?q=80&w=600&auto=format&fit=crop" 
+                  alt="Amenity 1" 
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <p className="text-gray-500 text-sm font-light tracking-wide">{item.title}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center mb-24">
-          <h2 className="text-[#b3906e] text-sm tracking-[0.5em] uppercase mb-4">PREMIUM AMENITIES OF</h2>
-          <h3 className="text-4xl md:text-5xl font-serif text-[#2a2a2a] tracking-[0.2em] uppercase">AZURE RESIDENCES</h3>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {amenities.slice(3, 6).map((item, idx) => (
-            <div key={idx} className="group">
-              <div className={`relative h-[500px] overflow-hidden ${idx === 0 ? 'rounded-tl-[100px]' : idx === 1 ? 'rounded-b-[100px]' : 'rounded-tr-[100px]'}`}>
-                <img src={item.img} alt={item.title} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
-              </div>
-              <div className="bg-[#1a1a1a] p-6 text-center">
-                <p className="text-white text-xs tracking-[0.3em] uppercase">{item.title}</p>
+              <div className="h-[200px] overflow-hidden rounded-bl-[100px]">
+                <img 
+                  src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?q=80&w=600&auto=format&fit=crop" 
+                  alt="Amenity 2" 
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
-          ))}
+            <div className="space-y-6 pt-12">
+              <div className="h-[200px] overflow-hidden rounded-tr-[100px]">
+                <img 
+                  src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600&auto=format&fit=crop" 
+                  alt="Amenity 3" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="h-[300px] overflow-hidden rounded-br-[100px]">
+                <img 
+                  src="https://images.unsplash.com/photo-1572331165267-854da2b00ca1?q=80&w=600&auto=format&fit=crop" 
+                  alt="Amenity 4" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+          
+          <div className="order-1 lg:order-2">
+            <h2 className="text-[#b3906e] text-sm tracking-[0.5em] uppercase mb-8">PREMIUM AMENITIES</h2>
+            <h3 className="text-4xl md:text-5xl font-serif tracking-[0.2em] uppercase mb-12 leading-tight">
+              A WORLD OF<br />EXCLUSIVE<br />PRIVILEGES
+            </h3>
+            <div className="grid grid-cols-1 gap-6">
+              {amenities.map((item, idx) => (
+                <div key={idx} className="flex items-center gap-6 group cursor-pointer">
+                  <div className="w-12 h-[1px] bg-[#b3906e] group-hover:w-20 transition-all duration-500" />
+                  <p className="text-xs tracking-[0.3em] uppercase group-hover:text-[#b3906e] transition-colors">{item.title}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
