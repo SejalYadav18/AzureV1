@@ -397,14 +397,14 @@ function Amenities() {
             <div className="space-y-6 pt-12">
               <div className="h-[200px] overflow-hidden rounded-tr-[100px]">
                 <img 
-                  src="https://images.unsplash.com/photo-1545208393-216c7ad81015?q=80&w=600&auto=format&fit=crop" 
+                  src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?q=80&w=800&auto=format&fit=crop" 
                   alt="Amenity 3" 
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="h-[300px] overflow-hidden rounded-br-[100px]">
                 <img 
-                  src="https://images.unsplash.com/photo-1572331165267-854da2b00ca1?q=80&w=600&auto=format&fit=crop" 
+                  src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=800&auto=format&fit=crop" 
                   alt="Amenity 4" 
                   className="w-full h-full object-cover"
                 />
