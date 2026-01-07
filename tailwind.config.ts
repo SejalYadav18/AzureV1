@@ -11,6 +11,14 @@ export default {
         sm: ".1875rem", /* 3px */
       },
       colors: {
+        azure: {
+          DEFAULT: "#002244", // Navy Blue
+          foreground: "#ffffff",
+        },
+        gold: {
+          DEFAULT: "#D4AF37", // Metallic Gold
+          foreground: "#000000",
+        },
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",
@@ -83,8 +91,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)"],
-        serif: ["var(--font-serif)"],
+        sans: ["Montserrat", "sans-serif"],
+        serif: ["'Playfair Display'", "serif"],
         mono: ["var(--font-mono)"],
       },
       keyframes: {
