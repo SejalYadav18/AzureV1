@@ -365,7 +365,7 @@ function Highlights() {
 
 function Amenities() {
   const amenities = [
-    { title: "Double-height grand entrance lobby", img: "https://images.unsplash.com/photo-1600585154526-990dcea4db0d?q=80&w=800&auto=format&fit=crop" },
+    { title: "Double-height grand entrance lobby", img: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=800&auto=format&fit=crop" },
     { title: "Expansive floor-to-ceiling windows", img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop" },
     { title: "Flexible layouts for personalized living", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=800&auto=format&fit=crop" },
     { title: "DGE POOL", img: "https://images.unsplash.com/photo-1572331165267-854da2b00ca1?q=80&w=800&auto=format&fit=crop" },
