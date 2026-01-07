@@ -256,34 +256,59 @@ function AboutDeveloper() {
 
 function Highlights() {
   const highlights = [
-    { title: "PROJECT HIGHLIGHTS", desc: "Prime Versova Location", img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1000&auto=format&fit=crop" },
-    { title: "EPICURE OF EXPERIENCE", desc: "Architectural Excellence", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000&auto=format&fit=crop" },
+    { 
+      title: "PRIME VERSOVA LOCATION:", 
+      desc: "Enjoy the best of city life with coastal tranquility", 
+      img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1000&auto=format&fit=crop" 
+    },
+    { 
+      title: "ARCHITECTURAL EXCELLENCE", 
+      desc: "Inspired by nature, designed for timeless grandeur", 
+      img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000&auto=format&fit=crop" 
+    },
   ];
 
   return (
-    <section id="highlights" className="py-32 bg-background">
-      <div className="container px-4">
-        <div className="grid md:grid-cols-2 gap-12">
+    <section id="highlights" className="py-32 bg-white relative">
+      <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+        <div className="w-full h-full border-[100px] border-[#b3906e] rounded-full scale-150 -translate-y-1/2" />
+      </div>
+
+      <div className="container px-4 relative z-10">
+        <div className="text-center mb-20">
+          <h2 className="text-[#b3906e] text-sm tracking-[0.5em] uppercase mb-4">PROJECT HIGHLIGHTS</h2>
+          <h3 className="text-4xl md:text-5xl font-serif text-[#2a2a2a] tracking-[0.2em] uppercase">EPICURE OF EXPERIENCE</h3>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {highlights.map((item, idx) => (
             <motion.div 
               key={idx}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="relative h-[500px] group overflow-hidden"
+              transition={{ duration: 0.8, delay: idx * 0.2 }}
+              className="group"
             >
-              <img 
-                src={item.img} 
-                alt={item.title}
-                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-black/30" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-white p-12 text-center">
-                <h3 className="text-3xl font-serif mb-4 tracking-[0.2em] uppercase">{item.title}</h3>
-                <div className="w-20 h-[1px] bg-gold mb-4" />
-                <p className="text-sm tracking-[0.3em] font-light uppercase">{item.desc}</p>
+              <div className={`relative h-[500px] overflow-hidden ${idx === 0 ? 'rounded-tr-[100px]' : ''}`}>
+                <img 
+                  src={item.img} 
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                />
+              </div>
+              <div className="bg-[#1a1a1a] p-8 text-white">
+                <h4 className="text-sm font-medium tracking-[0.2em] uppercase mb-2 text-[#b3906e]">{item.title}</h4>
+                <p className="text-sm font-light tracking-wide text-gray-400">{item.desc}</p>
               </div>
             </motion.div>
           ))}
+        </div>
+
+        <div className="flex justify-center gap-3 mt-12">
+          <div className="w-3 h-3 rounded-full bg-[#b3906e]" />
+          <div className="w-3 h-3 rounded-full bg-[#2a2a2a]" />
+          <div className="w-3 h-3 rounded-full bg-[#2a2a2a]" />
+          <div className="w-3 h-3 rounded-full bg-[#2a2a2a]" />
         </div>
       </div>
     </section>
