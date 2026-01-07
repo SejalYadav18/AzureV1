@@ -7,13 +7,13 @@
 :root {
   /* Luxury Color Palette */
   /* Azure Navy Blue */
-  --azure: 222 47% 15%; /* #14213d */
-  --azure-light: 222 40% 25%;
+  --azure: 222 47% 10%; /* Darker for premium feel */
+  --azure-light: 222 40% 15%;
   
   /* Gold / Bronze */
-  --gold: 38 45% 55%; /* #c49a6c */
-  --gold-light: 38 50% 70%;
-  --gold-dark: 38 50% 40%;
+  --gold: 38 45% 45%; /* More metallic gold */
+  --gold-light: 38 50% 60%;
+  --gold-dark: 38 50% 35%;
 
   /* Base Colors */
   --background: 0 0% 100%;
