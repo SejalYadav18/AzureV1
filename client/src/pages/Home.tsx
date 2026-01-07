@@ -365,32 +365,43 @@ function Highlights() {
 
 function Amenities() {
   const amenities = [
-    { title: "Edge Pool", icon: Waves, img: "https://images.unsplash.com/photo-1572331165267-854da2b00ca1?q=80&w=800&auto=format&fit=crop" },
-    { title: "Gym", icon: Dumbbell, img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop" },
-    { title: "Yoga Deck", icon: Flower2, img: "https://images.unsplash.com/photo-1544367563-12123d8966cd?q=80&w=800&auto=format&fit=crop" },
+    { title: "Double-height grand entrance lobby", img: "https://images.unsplash.com/photo-1600585154526-990dcea4db0d?q=80&w=800&auto=format&fit=crop" },
+    { title: "Expansive floor-to-ceiling windows", img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop" },
+    { title: "Flexible layouts for personalized living", img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=800&auto=format&fit=crop" },
+    { title: "DGE POOL", img: "https://images.unsplash.com/photo-1572331165267-854da2b00ca1?q=80&w=800&auto=format&fit=crop" },
+    { title: "STATE-OF-THE-ART GYM", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop" },
+    { title: "YOGA DECK & ZEN GARDEN", img: "https://images.unsplash.com/photo-1545208393-216c7ad81015?q=80&w=800&auto=format&fit=crop" },
   ];
 
   return (
-    <section id="amenities" className="py-32 bg-stone-50">
+    <section id="amenities" className="py-32 bg-white">
       <div className="container px-4">
-        <SectionHeading title="PREMIUM AMENITIES OF AZURE RESIDENCES" subtitle="Luxury Living" />
-        <div className="grid md:grid-cols-3 gap-8">
-          {amenities.map((item, idx) => (
-            <motion.div 
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              className="group cursor-pointer"
-            >
-              <div className="h-[400px] overflow-hidden mb-6">
-                <img 
-                  src={item.img} 
-                  alt={item.title} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
+        <div className="grid md:grid-cols-3 gap-8 mb-32">
+          {amenities.slice(0, 3).map((item, idx) => (
+            <div key={idx} className="group">
+              <div className="relative h-[400px] overflow-hidden mb-6">
+                <img src={item.img} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
               </div>
-              <h3 className="text-xl font-serif text-azure uppercase tracking-widest text-center">{item.title}</h3>
-            </motion.div>
+              <p className="text-gray-500 text-sm font-light tracking-wide">{item.title}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mb-24">
+          <h2 className="text-[#b3906e] text-sm tracking-[0.5em] uppercase mb-4">PREMIUM AMENITIES OF</h2>
+          <h3 className="text-4xl md:text-5xl font-serif text-[#2a2a2a] tracking-[0.2em] uppercase">AZURE RESIDENCES</h3>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {amenities.slice(3, 6).map((item, idx) => (
+            <div key={idx} className="group">
+              <div className={`relative h-[500px] overflow-hidden ${idx === 0 ? 'rounded-tl-[100px]' : idx === 1 ? 'rounded-b-[100px]' : 'rounded-tr-[100px]'}`}>
+                <img src={item.img} alt={item.title} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+              </div>
+              <div className="bg-[#1a1a1a] p-6 text-center">
+                <p className="text-white text-xs tracking-[0.3em] uppercase">{item.title}</p>
+              </div>
+            </div>
           ))}
         </div>
       </div>
@@ -400,30 +411,51 @@ function Amenities() {
 
 function Location() {
   return (
-    <section id="location" className="py-32 bg-background">
-      <div className="container px-4">
-        <SectionHeading title="Location & Connectivity" subtitle="Prime Versova" />
-        
-        <div className="grid md:grid-cols-3 gap-12 mb-20">
-          {[
-            { title: "Education", icon: GraduationCap, items: ["Oberoi International School", "Ryan Global School", "Podar International School"] },
-            { title: "Entertainment & Leisure", icon: Popcorn, items: ["Infiniti Mall", "PVR Icon", "Versova Beach"] },
-            { title: "Healthcare", icon: Stethoscope, items: ["Kokilaben Hospital", "Nanavati Hospital", "Criticare Hospital"] },
-          ].map((cat, i) => (
-            <div key={i} className="text-center p-8 border border-gray-100 bg-gray-50">
-              <cat.icon className="w-10 h-10 text-gold mx-auto mb-6" />
-              <h4 className="text-xl font-serif text-azure mb-6 tracking-widest uppercase">{cat.title}</h4>
-              <ul className="text-sm text-gray-500 space-y-3 font-light">
-                {cat.items.map(it => <li key={it}>{it}</li>)}
-              </ul>
-            </div>
-          ))}
-        </div>
+    <section id="location" className="relative py-32 overflow-hidden min-h-[600px] flex items-center">
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=2000&auto=format&fit=crop" 
+          alt="Location background" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-white/40" />
+      </div>
 
-        <div className="text-center">
-          <Button variant="outline" className="border-gold text-gold hover:bg-gold hover:text-white px-12 py-7 rounded-none uppercase tracking-[0.3em] text-sm">
-            VIEW LOCATION
-          </Button>
+      <div className="container relative z-10 px-4">
+        <div className="flex flex-col md:flex-row justify-end">
+          <motion.div 
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="md:w-1/2 bg-white/10 backdrop-blur-md p-12 border border-white/20"
+          >
+            <h2 className="text-[#b3906e] text-sm tracking-[0.5em] uppercase mb-8">LOCATION & CONNECTIVITY</h2>
+            <p className="text-gray-800 text-lg font-light mb-12 leading-relaxed">
+              Azure Residences offers unparalleled connectivity to Mumbai's key destinations:
+            </p>
+
+            <div className="space-y-8">
+              {[
+                { label: "Versova Metro Station : 450m (5-minute walk)", icon: Waves },
+                { label: "Versova-Bandra Sea Link (VBSL) : Quick access for seamless travel", icon: Building },
+                { label: "Western Express Highway : 15 minutes by car", icon: Car },
+                { label: "Chhatrapati Shivaji Maharaj International Airport : 8 km (20 minutes by car)", icon: Popcorn },
+              ].map((item, idx) => (
+                <div key={idx} className="flex items-center gap-6">
+                  <div className="w-10 h-10 flex items-center justify-center text-[#2a2a2a]">
+                    <item.icon className="w-6 h-6 stroke-[1.5]" />
+                  </div>
+                  <p className="text-gray-700 text-sm font-light tracking-wide">{item.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12">
+              <Button className="bg-[#2a2a2a] text-[#b3906e] px-12 py-6 text-xs tracking-[0.3em] uppercase rounded-none hover:bg-black transition-all">
+                VIEW LOCATION
+              </Button>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -432,13 +464,42 @@ function Location() {
 
 function Residences() {
   return (
-    <section id="residences" className="py-32 bg-stone-50">
+    <section id="residences" className="py-32 bg-white">
       <div className="container px-4">
-        <SectionHeading title="RESIDENCES DESIGNED FOR YOU" subtitle="Signature Living" />
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-gray-600 text-lg font-light leading-relaxed">
-            Every residence at Azure is a masterpiece of space and light. Our 2 & 3 BHK Duplex and Penthouse residences are designed to offer the ultimate in privacy and sophistication, with expansive views and premium finishes throughout.
+        <div className="grid md:grid-cols-3 gap-12 mb-20">
+          {[
+            { title: "EDUCATION:", items: ["Jamnabai Narsee School", "3.5 km (10 min by car)", "Vibgyor High School", "4 km (12 min by car)"] },
+            { title: "HEALTHCARE:", items: ["Kokilaben Dhirubhai Ambani Hospital", "3 km (8 min by car)"] },
+            { title: "ENTERTAINMENT & LEISURE:", items: ["Versova Beach", "1.8 km (5 min by car, 20 min walk)", "Infinity Mall", "3.2 km (10 min by car)", "Lokhandwala Market", "Minutes away"] },
+          ].map((cat, idx) => (
+            <div key={idx} className="border-l border-gray-200 pl-8">
+              <h4 className="text-[#b3906e] text-sm tracking-[0.3em] font-medium mb-6 uppercase">{cat.title}</h4>
+              <div className="space-y-4">
+                {cat.items.map((item, i) => (
+                  <p key={i} className={`text-sm tracking-wide ${i % 2 === 0 ? 'text-gray-900 font-medium' : 'text-gray-500 font-light mb-4'}`}>
+                    {item}
+                  </p>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mb-20">
+          <h2 className="text-[#b3906e] text-sm tracking-[0.5em] uppercase mb-4">RESIDENCES</h2>
+          <h3 className="text-4xl md:text-5xl font-serif text-[#2a2a2a] tracking-[0.2em] uppercase mb-12">DESIGNED FOR YOU</h3>
+          <p className="text-gray-600 text-lg font-light leading-relaxed max-w-4xl mx-auto">
+            Azure Residences offers 2 BHK, 3 BHK, Grand Residences, Duplex & Penthouses, thoughtfully crafted with luxury, comfort, and elegance.
           </p>
+        </div>
+
+        <div className="relative h-[600px] overflow-hidden rounded-xl">
+          <img 
+            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2000&auto=format&fit=crop" 
+            alt="Residence interior" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         </div>
       </div>
     </section>
@@ -447,31 +508,55 @@ function Residences() {
 
 function Investment() {
   return (
-    <section className="py-32 bg-background">
-      <div className="container px-4 text-center">
-        <SectionHeading title="INVEST IN VERSOVA’S FUTURE" subtitle="Exclusive Opportunity" />
-        <div className="max-w-3xl mx-auto">
-          <p className="text-gray-600 text-lg font-light leading-relaxed mb-12">
-            Versova continues to be one of Mumbai's most desirable residential locations. With its blend of coastal charm and urban connectivity, an investment in Azure Residences is an investment in a lifestyle that only appreciates over time.
-          </p>
-          <div className="h-[400px] bg-gray-100 mb-8 overflow-hidden">
-             <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=1200&auto=format&fit=crop" className="w-full h-full object-cover" alt="Investment" />
-          </div>
+    <section id="investment" className="relative py-32">
+      <div className="absolute top-0 left-0 w-full h-[300px] bg-gradient-to-b from-white to-transparent z-10" />
+      
+      <div className="container relative z-20 px-4 text-center mb-24">
+        <div className="flex justify-center gap-3 mb-16">
+          {[0, 1, 2, 3].map((_, i) => (
+            <div key={i} className={`w-3 h-3 rounded-full ${i === 0 ? 'bg-[#b3906e]' : 'bg-[#2a2a2a]'}`} />
+          ))}
         </div>
+        
+        <h2 className="text-[#b3906e] text-xl tracking-[0.5em] uppercase mb-12">INVEST IN VERSOVA'S FUTURE</h2>
+        <p className="text-gray-600 text-lg font-light leading-relaxed max-w-4xl mx-auto mb-20">
+          Versova is emerging as Mumbai's most promising real estate hub. With rising property values, high rental demand, and landmark connectivity projects, Azure Residences offers unmatched investment potential.
+        </p>
+
+        <div className="relative w-full h-[600px] rounded-xl overflow-hidden shadow-2xl">
+          <img 
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2000&auto=format&fit=crop" 
+            alt="Beach background" 
+            className="w-full h-full object-cover"
+          />
+          <a 
+            href="https://wa.me/910000000000" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="absolute bottom-8 right-8 w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center text-white shadow-xl hover:scale-110 transition-transform z-30"
+          >
+            <svg viewBox="0 0 24 24" className="w-10 h-10 fill-current">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div className="container px-4 text-center mt-32">
+        <p className="text-[10px] text-gray-500 max-w-5xl mx-auto leading-relaxed uppercase tracking-wider mb-8">
+          Disclaimer: We are an authorised marketing partner for this project. Provided content is given by respective owners and this website and content is for information purpose only and it does not constitute any offer to avail for any services. Prices mentioned are subject to change without prior notice and properties mentioned are subject to availability. You can expect a call, SMS or emails on details registered with us.
+        </p>
+        <p className="text-[10px] text-gray-400 font-medium pb-12">
+          © Copyright | Terms & Conditions | Privacy Policy | Cookies Policy
+        </p>
       </div>
     </section>
   );
 }
 
 function Footer() {
-  return (
-    <footer className="bg-azure text-white py-20">
-      <div className="container px-4 text-center">
-        <div className="mb-12">
-          <img src={logoImg} alt="ALPHITE" className="h-16 w-auto mx-auto mb-4" />
-          <div className="w-20 h-[1px] bg-gold mx-auto" />
-        </div>
-        
+  return null;
+}
         <p className="text-[10px] text-white/40 max-w-4xl mx-auto leading-relaxed uppercase tracking-widest mb-12">
           Disclaimer: The images shown are artist's impressions and for representation purposes only. The actual project details, specifications and amenities shall be as per the agreement for sale. RERA registration details available on the official website.
         </p>
