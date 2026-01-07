@@ -397,7 +397,7 @@ function Amenities() {
             <div className="space-y-6 pt-12">
               <div className="h-[200px] overflow-hidden rounded-tr-[100px]">
                 <img 
-                  src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600&auto=format&fit=crop" 
+                  src="https://images.unsplash.com/photo-1545208393-216c7ad81015?q=80&w=600&auto=format&fit=crop" 
                   alt="Amenity 3" 
                   className="w-full h-full object-cover"
                 />
