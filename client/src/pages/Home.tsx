@@ -379,7 +379,7 @@ function Amenities() {
         <div className="grid md:grid-cols-3 gap-8 mb-32">
           {amenities.slice(0, 3).map((item, idx) => (
             <div key={idx} className="group">
-              <div className="relative h-[400px] overflow-hidden mb-6">
+              <div className={`relative h-[400px] overflow-hidden mb-6 ${idx === 0 ? 'rounded-tl-[100px]' : idx === 1 ? 'rounded-b-[100px]' : 'rounded-tr-[100px]'}`}>
                 <img src={item.img} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
               </div>
               <p className="text-gray-500 text-sm font-light tracking-wide">{item.title}</p>
@@ -427,7 +427,7 @@ function Location() {
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="md:w-1/2 bg-white/10 backdrop-blur-md p-12 border border-white/20"
+            className="md:w-1/2 bg-white/10 backdrop-blur-md p-12 border border-white/20 rounded-bl-[100px]"
           >
             <h2 className="text-[#b3906e] text-sm tracking-[0.5em] uppercase mb-8">LOCATION & CONNECTIVITY</h2>
             <p className="text-gray-800 text-lg font-light mb-12 leading-relaxed">
@@ -493,7 +493,7 @@ function Residences() {
           </p>
         </div>
 
-        <div className="relative h-[600px] overflow-hidden rounded-xl">
+        <div className="relative h-[600px] overflow-hidden rounded-tr-[150px]">
           <img 
             src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2000&auto=format&fit=crop" 
             alt="Residence interior" 
@@ -523,7 +523,7 @@ function Investment() {
           Versova is emerging as Mumbai's most promising real estate hub. With rising property values, high rental demand, and landmark connectivity projects, Azure Residences offers unmatched investment potential.
         </p>
 
-        <div className="relative w-full h-[600px] rounded-xl overflow-hidden shadow-2xl">
+        <div className="relative w-full h-[600px] rounded-bl-[150px] overflow-hidden shadow-2xl">
           <img 
             src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2000&auto=format&fit=crop" 
             alt="Beach background" 
