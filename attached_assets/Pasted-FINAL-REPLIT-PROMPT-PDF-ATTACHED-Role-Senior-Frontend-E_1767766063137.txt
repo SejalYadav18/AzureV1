@@ -1,0 +1,216 @@
+FINAL REPLIT PROMPT (PDF ATTACHED)
+
+Role: Senior Frontend Engineer + UI Cloning Specialist
+Task: Convert the attached Azure Residences PDF into a pixel-perfect website
+Platform: Replit
+Input: PDF attached with this prompt
+Output: Fully functional frontend website
+
+🚨 NON-NEGOTIABLE RULES
+
+Use the PDF as the single source of truth
+
+Read layout, text, colors, spacing, typography, and images directly from the PDF
+
+Do not redesign, reinterpret, or optimize visually
+
+Images must be EXACTLY the same
+
+Extract images directly from the PDF
+
+Use the same images, same crop, same positioning
+
+No stock images, placeholders, or AI-generated images
+
+No recoloring, no filters, no replacements
+
+Pixel-perfect UI replication
+
+Match:
+
+Section spacing
+
+Font sizes & weights
+
+Letter spacing
+
+Alignments
+
+Button styles
+
+Background treatments
+
+🛠 TECH STACK (STRICT)
+
+HTML5
+
+CSS3 (or Tailwind CSS)
+
+Vanilla JavaScript (only if required)
+
+Frontend only (no backend)
+
+🧱 WEBSITE STRUCTURE (FOLLOW PDF ORDER EXACTLY)
+1. Hero Section
+
+Same background image from PDF
+
+Text:
+
+WHERE VISION MEETS REALITY
+
+2 & 3 BHK DUPLEX & PENTHOUSE RESIDENCES
+
+Buttons:
+
+DOWNLOAD BROCHURE
+
+PRE REGISTER
+
+INSTANT CALL BACK
+
+Phone number placement exactly as PDF
+
+Subheading:
+
+A Masterpiece of Luxury in Versova
+
+2. Navigation Bar
+
+Menu:
+
+Overview
+
+About Us
+
+Amenities
+
+Gallery
+
+Location
+
+Sticky behavior as seen in PDF
+
+3. Overview Section
+
+Same paragraph text
+
+Same width and alignment
+
+4. CTA Section
+
+Text:
+CLAIM YOUR PRIVATE HAVEN
+
+Appears twice, same styling both times.
+
+5. About Developer Section
+
+Title:
+Crafting Timeless Legacies
+
+Content for Alphite Group:
+
+Founder: Devraj Sheth
+
+Vision
+
+Mission
+
+Values
+
+Use exact icons/images from PDF.
+
+6. Project Highlights
+
+Titles:
+
+PROJECT HIGHLIGHTS
+
+EPICURE OF EXPERIENCE
+
+Feature blocks:
+
+Prime Versova Location
+
+Architectural Excellence
+
+7. Amenities Section
+
+Title:
+PREMIUM AMENITIES OF AZURE RESIDENCES
+
+Amenities:
+
+Edge Pool
+
+Gym
+
+Yoga Deck
+
+Same images, same layout.
+
+8. Location & Connectivity
+
+Distances and formatting exactly as shown.
+
+CTA:
+VIEW LOCATION
+
+9. Nearby Infrastructure
+
+Three columns:
+
+Education
+
+Entertainment & Leisure
+
+Healthcare
+
+10. Residences Section
+
+Title:
+RESIDENCES DESIGNED FOR YOU
+
+Details unchanged.
+
+11. Investment Section
+
+Title:
+INVEST IN VERSOVA’S FUTURE
+
+Same paragraph structure.
+
+12. Footer
+
+Disclaimer text (unchanged)
+
+Policy links
+
+Same color, spacing, and typography
+
+📱 RESPONSIVENESS
+
+Desktop: 1:1 with PDF
+
+Mobile & tablet:
+
+Stack content logically
+
+Do not change images or text
+
+Maintain design identity
+
+📂 OUTPUT REQUIREMENTS
+
+Extract images from PDF and place them correctly
+
+Clean, readable code
+
+Proper folder structure
+
+Website should visually match PDF when compared side-by-side
+
+🎯 SUCCESS CRITERIA
+
+If the PDF and website are opened together, they should appear visually identical in layout, imagery, and hierarchy.
