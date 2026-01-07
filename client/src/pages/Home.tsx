@@ -152,25 +152,6 @@ function Navbar({ onOpenModal }: { onOpenModal: (type: "register" | "callback") 
   );
 }
 
-function Overview() {
-  return (
-    <section id="overview" className="py-32 bg-background">
-      <div className="container px-4 max-w-5xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <SectionHeading title="Overview" subtitle="Azure Residences" />
-          <p className="text-gray-700 leading-relaxed text-xl font-light tracking-wide">
-            Experience the epitome of luxury living in Versova. Azure Residences offers a unique blend of modern architecture and serene surroundings. Every detail is crafted to perfection, ensuring a lifestyle that is both lavish and comfortable. Rising majestically above the city skyline, Azure captures the essence of sophisticated urban living while providing a tranquil retreat from the bustle of the metropolis.
-          </p>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 function CTASection({ onOpenModal }: { onOpenModal: (type: "register") => void }) {
   return (
     <section className="py-24 bg-azure relative overflow-hidden text-center">
@@ -195,41 +176,82 @@ function CTASection({ onOpenModal }: { onOpenModal: (type: "register") => void }
   );
 }
 
-function AboutDeveloper() {
+function Overview() {
   return (
-    <section id="about" className="py-32 bg-stone-50">
-      <div className="container px-4">
-        <SectionHeading title="Crafting Timeless Legacies" subtitle="About Developer" />
-        
-        <div className="max-w-4xl mx-auto text-center mb-20">
-          <h3 className="text-3xl font-serif text-azure mb-6 uppercase tracking-wider">Alphite Group</h3>
-          <p className="text-gray-600 text-lg font-light leading-relaxed">
-            Founder: <span className="font-semibold text-azure">Devraj Sheth</span>
-          </p>
+    <section id="overview" className="relative py-24 bg-white overflow-hidden">
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="flex flex-col md:flex-row justify-between items-start mb-24 gap-12">
+          <div className="md:w-1/3">
+            <h2 className="text-3xl md:text-4xl font-serif text-[#b3906e] leading-tight">
+              A Masterpiece of <br /> Luxury in Versova
+            </h2>
+          </div>
+          <div className="md:w-2/3">
+            <p className="text-gray-600 text-lg font-light leading-relaxed max-w-2xl">
+              Azure Residences redefines contemporary living with a seamless blend of modern design, coastal serenity, and sustainable luxury. Nestled in Versova, this architectural marvel offers an elite lifestyle, unmatched connectivity, and world-class amenities.
+            </p>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-12">
-          {[
-            { title: "Vision", text: "To redefine the luxury landscape through uncompromising quality and visionary design.", icon: Building },
-            { title: "Mission", text: "Creating spaces that inspire and elevate the human experience through innovation.", icon: Waves },
-            { title: "Values", text: "Excellence, Integrity, and a Commitment to delivering perfection in every detail.", icon: CheckCircle2 },
-          ].map((item, index) => (
-            <motion.div 
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.2 }}
-              className="bg-white p-12 text-center border border-gray-100 hover:border-gold/30 transition-all duration-500"
+        <div className="flex justify-center mb-32">
+          <button className="bg-[#2a2a2a] text-[#b3906e] px-10 py-3 text-xs tracking-[0.3em] uppercase font-medium hover:bg-black transition-colors">
+            CLAIM YOUR PRIVATE HAVEN
+          </button>
+        </div>
+
+        <div className="flex flex-col md:flex-row gap-12 relative">
+          <div className="md:w-1/2">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
             >
-              <item.icon className="w-12 h-12 text-gold mx-auto mb-8 stroke-[1.5]" />
-              <h4 className="text-xl font-serif text-azure mb-6 uppercase tracking-widest">{item.title}</h4>
-              <p className="text-gray-500 text-sm leading-relaxed font-light">{item.text}</p>
+              <h3 className="text-3xl font-serif text-[#b3906e] mb-8 tracking-wide">Crafting Timeless Legacies</h3>
+              <p className="text-gray-600 text-sm font-light leading-relaxed mb-12">
+                Founded by Devraj Sheth, Alphite Group is a pioneering real estate developer with a legacy of excellence, innovation, and sustainability. With landmark projects redefining Mumbai's skyline, Alphite blends contemporary architecture with cutting-edge development strategies to create iconic luxury spaces.
+              </p>
+
+              <div className="flex flex-wrap gap-8">
+                <div className="flex-1 min-w-[120px]">
+                  <h4 className="text-[#b3906e] font-medium mb-3">Vision:</h4>
+                  <p className="text-gray-600 text-xs font-light leading-relaxed">Shaping the future of luxury living.</p>
+                </div>
+                <div className="w-[1px] h-20 bg-black hidden md:block"></div>
+                <div className="flex-1 min-w-[120px]">
+                  <h4 className="text-[#b3906e] font-medium mb-3">Mission:</h4>
+                  <p className="text-gray-600 text-xs font-light leading-relaxed">Delivering excellence through sustainable innovation</p>
+                </div>
+                <div className="w-[1px] h-20 bg-black hidden md:block"></div>
+                <div className="flex-1 min-w-[120px]">
+                  <h4 className="text-[#b3906e] font-medium mb-3">Values:</h4>
+                  <p className="text-gray-600 text-xs font-light leading-relaxed">Transparency, Quality, Sustainability</p>
+                </div>
+              </div>
             </motion.div>
-          ))}
+          </div>
+          
+          <div className="md:w-1/2 flex justify-end">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1 }}
+              className="relative w-full max-w-md"
+            >
+              <img 
+                src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1000&auto=format&fit=crop" 
+                alt="Azure Building" 
+                className="w-full h-auto object-cover shadow-2xl"
+              />
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
   );
+}
+
+function AboutDeveloper() {
+  return null; // Combined with Overview for the 2nd page design
 }
 
 function Highlights() {
@@ -401,8 +423,6 @@ export default function Home() {
       <main>
         <Hero onOpenModal={(type) => setModalType(type)} />
         <Overview />
-        <CTASection onOpenModal={(type) => setModalType(type)} />
-        <AboutDeveloper />
         <Highlights />
         <Amenities />
         <Location />
