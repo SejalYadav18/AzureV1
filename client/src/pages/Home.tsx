@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link as ScrollLink } from "react-scroll";
 import { motion } from "framer-motion";
 import { Phone, Building, Waves, Dumbbell, Flower2, GraduationCap, Popcorn, Stethoscope } from "lucide-react";
+import logoImg from "@assets/image_1767770777825.png";
 import { InquiryModal } from "@/components/InquiryModal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
@@ -92,7 +93,7 @@ function Navbar({ onOpenModal }: { onOpenModal: (type: "callback") => void }) {
       <div className="container mx-auto px-4 flex justify-between items-center">
         <div className="flex items-center gap-12">
           <ScrollLink to="home" smooth={true} duration={800} className="cursor-pointer">
-            <img src="/attached_assets/image_1767770777825.png" alt="ALPHITE" className="h-12 w-auto" />
+            <img src={logoImg} alt="ALPHITE" className="h-12 w-auto" />
           </ScrollLink>
           
           <div className="hidden lg:flex items-center gap-8">
@@ -338,7 +339,7 @@ function Footer() {
     <footer className="bg-azure text-white py-20">
       <div className="container px-4 text-center">
         <div className="mb-12">
-          <img src="/attached_assets/image_1767770777825.png" alt="ALPHITE" className="h-16 w-auto mx-auto mb-4" />
+          <img src={logoImg} alt="ALPHITE" className="h-16 w-auto mx-auto mb-4" />
           <div className="w-20 h-[1px] bg-gold mx-auto" />
         </div>
         
