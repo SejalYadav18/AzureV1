@@ -92,9 +92,7 @@ function Navbar({ onOpenModal }: { onOpenModal: (type: "callback") => void }) {
       <div className="container mx-auto px-4 flex justify-between items-center">
         <div className="flex items-center gap-12">
           <ScrollLink to="home" smooth={true} duration={800} className="cursor-pointer">
-            <span className={`text-2xl font-serif font-bold tracking-widest ${isScrolled ? "text-azure" : "text-white"}`}>
-              AZURE
-            </span>
+            <img src="/attached_assets/image_1767770777825.png" alt="ALPHITE" className="h-12 w-auto" />
           </ScrollLink>
           
           <div className="hidden lg:flex items-center gap-8">
@@ -340,7 +338,7 @@ function Footer() {
     <footer className="bg-azure text-white py-20">
       <div className="container px-4 text-center">
         <div className="mb-12">
-          <h3 className="text-3xl font-serif font-bold tracking-[0.3em] mb-4">AZURE</h3>
+          <img src="/attached_assets/image_1767770777825.png" alt="ALPHITE" className="h-16 w-auto mx-auto mb-4" />
           <div className="w-20 h-[1px] bg-gold mx-auto" />
         </div>
         
