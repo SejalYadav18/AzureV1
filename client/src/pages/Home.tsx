@@ -1,7 +1,25 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link as ScrollLink } from "react-scroll";
-import { motion } from "framer-motion";
-import { Phone, Building, Waves, Dumbbell, Flower2, GraduationCap, Popcorn, Stethoscope, Search } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { 
+  Phone, 
+  Building, 
+  Waves, 
+  Dumbbell, 
+  Flower2, 
+  GraduationCap, 
+  Popcorn, 
+  Stethoscope, 
+  Search,
+  MapPin, 
+  ShieldCheck, 
+  TrendingUp,
+  TreePine,
+  Car,
+  GlassWater,
+  Sparkles,
+  Award
+} from "lucide-react";
 import logoImg from "@assets/image_1767770777825.png";
 import { InquiryModal } from "@/components/InquiryModal";
 import { SectionHeading } from "@/components/SectionHeading";
