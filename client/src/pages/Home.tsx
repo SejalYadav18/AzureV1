@@ -33,9 +33,9 @@ function Hero({ onOpenModal }: { onOpenModal: (type: "brochure" | "register" | "
         <img 
           src={heroBgImg} 
           alt="Azure Residences Hero" 
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover brightness-125 contrast-110"
         />
-        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-transparent opacity-50 pointer-events-none mix-blend-overlay" />
       </div>
 
       <div className="container relative z-10 px-4 text-center text-white">
