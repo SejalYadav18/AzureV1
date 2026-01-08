@@ -438,11 +438,11 @@ function Location() {
     <section id="location" className="relative py-32 overflow-hidden min-h-[600px] flex items-center">
       <div className="absolute inset-0 z-0">
         <img 
-          src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=2000&auto=format&fit=crop" 
+          src="https://images.unsplash.com/photo-1514924013411-cbb25fab0037?q=80&w=2000&auto=format&fit=crop" 
           alt="Location background" 
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-white/40" />
+        <div className="absolute inset-0 bg-black/60" />
       </div>
 
       <div className="container relative z-10 px-4">
@@ -451,10 +451,10 @@ function Location() {
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="md:w-1/2 bg-white/10 backdrop-blur-md p-12 border border-white/20 rounded-bl-[100px]"
+            className="md:w-1/2 bg-black/40 backdrop-blur-md p-12 border border-white/10 rounded-bl-[100px]"
           >
             <h2 className="text-[#b3906e] text-sm tracking-[0.5em] uppercase mb-8">LOCATION & CONNECTIVITY</h2>
-            <p className="text-gray-800 text-lg font-light mb-12 leading-relaxed">
+            <p className="text-white text-lg font-light mb-12 leading-relaxed">
               Azure Residences offers unparalleled connectivity to Mumbai's key destinations:
             </p>
 
@@ -466,10 +466,10 @@ function Location() {
                 { label: "Chhatrapati Shivaji Maharaj International Airport : 8 km (20 minutes by car)", icon: Popcorn },
               ].map((item, idx) => (
                 <div key={idx} className="flex items-center gap-6">
-                  <div className="w-10 h-10 flex items-center justify-center text-[#2a2a2a]">
+                  <div className="w-10 h-10 flex items-center justify-center text-white">
                     <item.icon className="w-6 h-6 stroke-[1.5]" />
                   </div>
-                  <p className="text-gray-700 text-sm font-light tracking-wide">{item.label}</p>
+                  <p className="text-gray-200 text-sm font-light tracking-wide">{item.label}</p>
                 </div>
               ))}
             </div>
