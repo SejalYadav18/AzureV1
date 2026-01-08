@@ -34,6 +34,10 @@ function Hero({ onOpenModal }: { onOpenModal: (type: "brochure" | "register" | "
           src={heroBgImg} 
           alt="Azure Residences Hero" 
           className="w-full h-full object-cover brightness-125 contrast-110"
+          onError={(e) => {
+            console.error("Hero image failed to load:", e.currentTarget.src);
+            e.currentTarget.src = "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2000&auto=format&fit=crop";
+          }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-transparent opacity-50 pointer-events-none mix-blend-overlay" />
       </div>
