@@ -442,14 +442,14 @@ function Location() {
     <section id="location" className="relative py-32 overflow-hidden min-h-[600px] flex items-center">
       <div className="absolute inset-0 z-0">
         <img 
-          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2000&auto=format&fit=crop" 
+          src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2000&auto=format&fit=crop" 
           alt="Location background" 
           className="w-full h-full object-cover"
           onError={(e) => {
             e.currentTarget.src = "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2000&auto=format&fit=crop";
           }}
         />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/60" />
       </div>
 
       <div className="container relative z-10 px-4">
