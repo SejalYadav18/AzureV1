@@ -21,6 +21,7 @@ import {
   Award
 } from "lucide-react";
 import logoImg from "@assets/image_1767770777825.png";
+import heroBgImg from "@assets/image_1767855522818.png";
 import { InquiryModal } from "@/components/InquiryModal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,7 @@ function Hero({ onOpenModal }: { onOpenModal: (type: "brochure" | "register" | "
     <section id="home" className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img 
-          src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2000&auto=format&fit=crop" 
+          src={heroBgImg} 
           alt="Azure Residences Hero" 
           className="w-full h-full object-cover"
         />
